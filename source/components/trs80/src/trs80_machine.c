@@ -391,9 +391,11 @@ bool TRSGetLowerCase(void) { return hasLowerCase; }
 void TRSSetGraphics(bool on) { hasGraphics = on;GFXReset(); }
 bool TRSGetGraphics(void) { return hasGraphics; }
 
+static bool _HasFile(int n) { return files[n].data != NULL || ROMTryAgain("trs-80",&files[n]); } // (It may have been sent since.)
+
 const char *TRSMissingROM(void) {
-    for (const int8_t *n = _Needs(nextModel,nextBasic);*n >= 0;n++) if (files[*n].data == NULL) return files[*n].name;
-    return (files[_Letters(nextModel)].data == NULL) ? files[_Letters(nextModel)].name : "";
+    for (const int8_t *n = _Needs(nextModel,nextBasic);*n >= 0;n++) if (!_HasFile(*n)) return files[*n].name;
+    return _HasFile(_Letters(nextModel)) ? "" : files[_Letters(nextModel)].name;
 }
 
 static const int memories[2][4] = { { 128,64,0 },{ 48,32,16,0 } };                  // The first is what it has if it isn't said

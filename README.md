@@ -1,6 +1,6 @@
-# SAM Coupé
+# TRS-80 Models 4, III and I
 
-An emulator for the Olimex ESP32-P4-PC board and the PC. It is a SAM Coupé, with 256K or 512K and two disk drives.
+An emulator for the Olimex ESP32-P4-PC board and the PC. It is Tandy's TRS-80 Model 4, Model III or Model I, with four disk drives and a cassette recorder.
 
 | | |
 | --- | --- |

@@ -6,12 +6,12 @@ The TRS-80 Models 4, III and I, for the Olimex ESP32-P4-PC, Linux and Windows, b
 
 - [x] The framework from `sam-coupe`, the library from `components`, the Z80, and the WD1793 from `dragon-beta`.
 - [x] Memory, ports, interrupts, the picture and the keyboard. The ROMs of all three models start, and BASIC runs.
-- [ ] Tapes, at 250, 500 and 1500 baud, and `/CMD` programs.
-- [ ] Disks : JV1, JV3 and DMK, read, written and formatted.
-- [ ] The menu, settings, sound, turbo, the graphics board, the serial port and the printer.
-- [ ] It compiles for the board.
-- [ ] Tests that run by themselves.
-- [ ] The documents.
+- [x] Tapes, at 250, 500 and 1500 baud, and `/CMD` programs.
+- [x] Disks : JV1, JV3 and DMK, read, written and formatted.
+- [x] The menu, settings, sound, turbo, the graphics board, the serial port and the printer.
+- [x] It compiles for the board.
+- [x] Tests that run by themselves.
+- [x] The documents.
 - [ ] On the board. (It wasn't allowed yet.)
 
 ## Put off till later
