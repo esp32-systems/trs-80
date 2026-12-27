@@ -112,6 +112,22 @@ for model in ("4","III","I"):
         Write(m.Path("hello.cas"),bytes(255) + b"\xA5\x55HELLO \x3C" + block + bytes([ check,0x78,0x00,0x70 ]) + bytes(4))
         Expect(m.Run(5000,"-load",m.Path("hello.cas")),"MACHINE")
 
+def ClockTest(model,rate,setting = b""):                                            # How many interrupts are there in ten seconds ?
+    @Test("clock {0} {1}".format(model,rate))
+    def _(directory):
+        m = Machine(directory,model)
+        acknowledge = b"\x3A\xE0\x37" if model == "I" else b"\xDB\xEC\x00"
+        start = b"\xF3\x3E\xC3\x32\x12\x40\x21\x40\x70\x22\x13\x40\x3E\x04\xD3\xE0" + setting + b"\xFB\x18\xFE"
+        handler = b"\xF5\xE5" + acknowledge + b"\x2A\x00\x71\x23\x22\x00\x71\xE1\xF1\xFB\xC9"
+        Write(m.Path("a.cmd"),Program([ (0x7000,start.ljust(0x40,b"\0") + handler),(0x7100,b"\0\0") ],0x7000))
+        counts = []
+        for frames in (700,1300):
+            m.Run(frames,"-load",m.Path("a.cmd"),"-dump",m.Path("dump"))
+            d = Read(m.Path("dump"));counts.append(d[0x7100] | d[0x7101] << 8)
+        if abs(counts[1] - counts[0] - rate * 10) > 1: raise AssertionError("{0} in 10 seconds".format(counts[1] - counts[0]))
+
+ClockTest("4",30);ClockTest("4",60,b"\x3E\x40\xD3\xEC");ClockTest("III",30);ClockTest("I",40)
+
 # *******************************************************************************************
 #
 #                                             Disks

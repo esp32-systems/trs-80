@@ -178,9 +178,9 @@ static const ITEM items[] = {
     { "Restart",NULL,NULL,_Reset },
     { "Reset button",NULL,NULL,_PressReset },
     { "Model",_Model,_ChangeModel,NULL },
-    { "The Model I's BASIC",_Basic,_ChangeBasic,NULL },
-    { "The Model I's small letters",_Lower,_ChangeLower,NULL },
-    { "The Model 4's graphics board",_Graphics,_ChangeGraphics,NULL },
+    { "BASIC (I)",_Basic,_ChangeBasic,NULL },
+    { "Small letters (I)",_Lower,_ChangeLower,NULL },
+    { "Graphics board (4)",_Graphics,_ChangeGraphics,NULL },
     { "Memory",_Memory,_ChangeMemory,NULL },
     { NULL,NULL,NULL,NULL },
     { "Drive 0",_Disk0,NULL,_Browse0 },
@@ -197,7 +197,7 @@ static const ITEM items[] = {
     { "Speed",_Speed,_ChangeSpeed,NULL },
     { "Screen",_Colour,_ChangeColour,NULL },
     { "Volume",_Volume,_ChangeVolume,NULL },
-    { "Answer the ROM's questions",_Answers,_ChangeAnswers,NULL }
+    { "Answer the ROM",_Answers,_ChangeAnswers,NULL }
 };
 
 #define ITEMS           ((int)(sizeof(items) / sizeof(ITEM)))
