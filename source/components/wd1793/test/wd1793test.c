@@ -129,11 +129,41 @@ static void _WriteTrack(bool isSingle) {
     _Check("but not in the other",_Do(0x80,b,false,NULL) == 0 && (FDCRead(&f,0,now) & 0x10));
 }
 
+/**
+ * @brief      The WD1771 has four data marks, and shows them. What it writes is read by it, and by a WD1793.
+ */
+static void _Marks(void) {
+    uint8_t b[256];
+    bool ok = true,okLater = true;
+    printf("WD1771\n");
+    _Format(true);
+    f.is1770 = false;f.is1771 = true;f.isDriveKept = true;
+    FDCReset(&f);f.isSingle = true;
+    for (int mark = 0;mark < 4;mark++) {
+        FDCWrite(&f,2,mark,now);_Do(0xA0 | mark,b,true,NULL);
+        FDCWrite(&f,2,mark,now);
+        ok = ok && _Do(0x80,b,false,NULL) == 256 && (FDCRead(&f,0,now) & 0x7C) == mark << 5;
+        f.is1771 = false;FDCWrite(&f,2,mark,now);_Do(0x80,b,false,NULL);
+        okLater = okLater && (FDCRead(&f,0,now) & 0x7C) == ((mark >= 2) ? 0x20 : 0);
+        f.is1771 = true;
+    }
+    _Check("Each of its data marks is written, and read",ok);
+    _Check("and a WD1793 sees two kinds",okLater);
+    f.disk[0].data = NULL;
+    FDCWrite(&f,2,1,now);
+    _Check("With no disk a read goes on until it is stopped",_Do(0x80,b,false,NULL) == 0 && (FDCRead(&f,0,now) & 0x81) == 1);
+    FDCWrite(&f,0,0xD0,now);
+    _Check("and then it isn't busy",(FDCRead(&f,0,now) & 0x81) == 0);
+    f.isStopped = true;_Do(0x80,b,false,NULL);
+    _Check("With its motor off it isn't ready",(FDCRead(&f,0,now) & 0x81) == 0x80);
+}
+
 int main(void) {
     _Both(true);_Both(false);
     printf("Both on one disk\n");
     f.disk[0].isProtected = false;f.disk[0].isMixed = true;f.isSingle = false;
     _WriteTrack(true);_WriteTrack(false);
+    _Marks();
     printf("%d wrong\n",failed);
     return failed != 0;
 }

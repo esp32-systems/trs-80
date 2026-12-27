@@ -2,7 +2,7 @@
 # *******************************************************************************************
 #
 #       Name :      Makefile
-#       Purpose :   Tests the disk controller, as a WD1770, in both densities.
+#       Purpose :   Tests the disk controller, as a WD1770 in both densities, and a WD1771.
 #       Date :      25th December 2026
 #       Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 #

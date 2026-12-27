@@ -26,6 +26,7 @@
 //          -frames <n>         Run for n frames, then close
 //          -screenshot <file>  Save the display (a PPM file on the PC) when it closes
 //          -dump <file>        Save the RAM when it closes
+//          -text <file>        Save the characters on the screen when it closes
 //          -samples <file>     Save the sound : 16 bits, two channels, 48000Hz
 //          -debug              Start stopped, in the debugger (Scroll Lock)
 //          -type <text>        Type this once it has started. \n is ENTER
@@ -60,7 +61,7 @@ static int speed = -1;
 static bool isModelAsked = false;                                                   // With -model
 static FILE *samples = NULL;                                                        // -samples
 static uint32_t framesWanted = 0;
-static const char *pictureFile = NULL,*dumpFile = NULL;
+static const char *pictureFile = NULL,*dumpFile = NULL,*textFile = NULL;
 static const char *typeText = NULL,*loadFile = NULL;
 
 static int _Find(const char *value,const char *names) {                             // Which of these (one after another) it is
@@ -89,6 +90,7 @@ static void _Options(void) {
         if (strcmp(option,"-frames") == 0) framesWanted = atoi(value);
         if (strcmp(option,"-screenshot") == 0) pictureFile = value;
         if (strcmp(option,"-dump") == 0) dumpFile = value;
+        if (strcmp(option,"-text") == 0) textFile = value;
         if (strcmp(option,"-type") == 0) typeText = value;
         if (strcmp(option,"-load") == 0) loadFile = value;
         if (strcmp(option,"-tape") == 0 && !TAPInsert(value)) LOG("%s can't be used as a tape",value);
@@ -128,6 +130,21 @@ static bool _SaveMemory(void) {
     FILE *f = fopen(dumpFile,"wb");
     if (f == NULL) { LOG("Can't write %s",dumpFile);return false; }
     fwrite(trs.ram,1,TRS_RAM,f);
+    return fclose(f) == 0;
+}
+
+/**
+ * @brief      -text : a line for each row. What isn't a letter, a digit or the like is a dot.
+ */
+static bool _SaveText(void) {
+    FILE *f = fopen(textFile,"wb");
+    if (f == NULL) { LOG("Can't write %s",textFile);return false; }
+    const int columns = (trs.model == MODEL_4 && (trs.option & OPTION_80)) ? 80 : 64,rows = (columns == 80) ? 24 : 16;
+    for (int i = 0;i < rows * columns;i++) {
+        const uint8_t c = trs.video[i];
+        fputc((c >= 0x20 && c < 0x7F) ? c : (c < 0x20) ? c + 0x40 : '.',f);         // (The Model I has its capitals there.)
+        if (i % columns == columns - 1) fputc('\n',f);
+    }
     return fclose(f) == 0;
 }
 
@@ -216,6 +233,7 @@ int MAINPROGRAM(void) {
     TAPSetMotor(false,TRSNow());DSKSave();PRNSave();
     if (samples != NULL) fclose(samples);
     if (pictureFile != NULL && !_SavePicture()) return 1;
+    if (textFile != NULL && !_SaveText()) return 1;
     if (dumpFile != NULL && !_SaveMemory()) return 1;
     return 0;
 }

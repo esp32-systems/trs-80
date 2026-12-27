@@ -35,6 +35,7 @@
 #define MOST            (1024 * 1024)                                               // Bytes
 #define NEVER           (INT64_MAX / 2)
 #define LEADER          (100)                                                       // Bytes that make one. (The ROM writes 255.)
+#define PAUSES          (8)
 #define T(n)            ((n) * 2)                                                   // Units in T-states at 2MHz
 #define LONG_HIGH       T(771)                                                      // A 0 at 1500 baud, as the ROM writes it
 #define LONG_LOW        T(765)
@@ -47,6 +48,7 @@ static uint8_t *tape = NULL;                                                    
 static int size = 0,room = 0;
 static int at = 0;                                                                  // The bit that is next
 static bool isFast = false,isMotor = false;
+static int afterLeader = 0;                                                         // Bytes since it, at 500 baud
 static bool isHigh = false,isSecond = false;                                        // The input, and which half of the bit is next
 static int64_t next = NEVER;
 static char where[FS_MAXFILENAMESIZE+1] = "";
@@ -79,6 +81,16 @@ static int64_t _Half(void) {                                                    
 }
 
 /**
+ * @brief      The first Level II ROM needs a while to use what comes straight after the leader. Real tapes have that time in them, as
+ *             the ROM that writes them is as slow. 1ms more for each of those bytes is nothing to any other.
+ */
+static int64_t _Pause(void) {
+    const uint8_t d = tape[at / 8 - 1];
+    afterLeader = (d == 0 && at >= 16 && tape[at / 8 - 2] == 0) ? 0 : afterLeader + 1;
+    return (afterLeader >= 1 && afterLeader <= PAUSES) ? _Half() : 0;
+}
+
+/**
  * @brief      The next half of a bit.
  */
 static void KEEPINRAM(_Step)(void) {
@@ -94,6 +106,7 @@ static void KEEPINRAM(_Step)(void) {
         next += _Half();
     }
     if (isSecond) at++;
+    if (isSecond && !isFast && (at & 7) == 0) next += _Pause();
     isSecond = !isSecond;
 }
 
@@ -169,6 +182,7 @@ static void _Pulse(int64_t now) {
     if (lastPulse < 0 || length > half * 4) { lastPulse = now;isAfterClock = true;isStarted = false;return; } // The first
     lastPulse = now;
     if (!isStarted) { isStarted = true;isRecordingFast = trs.model != MODEL_1 && length < FAST_BELOW; }
+    if (isRecordingFast && recorded == 0 && length < IS_LONG) _AddBit(0);           // The leader begins with one, whose edge was as the motor started.
     if (isRecordingFast) { _AddBit(length < IS_LONG ? 1 : 0);return; }
     if (length < half * 3 / 2) {                                                    // In the middle : it was a 1. If not, it is the next one's first.
         if (isAfterClock) { _AddBit(1);isAfterClock = false; } else isAfterClock = true;
