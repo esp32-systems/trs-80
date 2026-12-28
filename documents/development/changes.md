@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/trs-80`** : the ROMs in `/trs-80/system`, which were in `/roms`. It was `/trs80` for the rest. Move yours, or it won't find them.
 - **The network code follows a page that has moved on the PC too**, as it does on the board. Nothing here opens pages yet.
