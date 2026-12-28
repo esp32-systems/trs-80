@@ -1,6 +1,20 @@
 # What was tried
 
-On the PC, 27th December 2026. **Only its own tests, and what was typed : there are no programs or disks by others here yet.** It hasn't been on the board.
+27th and 28th December 2026. What is below was on the PC. **On the board its owner tried it, and passed it.** Two faults that they found, in starting a tape from the menu and in programs on the Model I with no DOS, were put right first.
+
+## Programs by others
+
+There are only a few, all on the PC but where it says.
+
+| | |
+| --- | --- |
+| LDOS 5.3.1, Models I and III | It starts, and `DIR` works. On the III, BASIC runs a program |
+| LS-DOS 6.3.1, Model 4 | It starts, `DIR` works, and BASIC saves a program and loads it back. It starts on the board too |
+| Space Invaders (TechPrototyper), made into a tape | Its title, on all three |
+| Trek14 (voidware), a tape | Its first page, on the Models I and III. The other pages weren't tried |
+| Apshai18 (voidware), a tape, which isn't finished | Its map, on all three, and on the board on the Model I. The arrows move it |
+
+## By its own tests, and typing
 
 | | |
 | --- | --- |

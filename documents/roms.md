@@ -30,4 +30,4 @@ Only the files of the model that you use have to be there. The names are those t
 
 ## Disks
 
-There are none with it. LDOS (for the Model I and III) and LS-DOS (for the 4) are given away with their owner's permission, at <https://www.tim-mann.org/misosys.html>, which says how. They haven't been tried here. TRSDOS is still Tandy's.
+There are none with it. LDOS (for the Model I and III) and LS-DOS (for the 4) are given away with their owner's permission, at <https://www.tim-mann.org/misosys.html>, which says how. They were tried here : LDOS 5.3.1 on the Models I and III, and LS-DOS 6.3.1 on the 4 (`validation.md`). TRSDOS is still Tandy's.

@@ -1,19 +1,12 @@
 # Where it has got to
 
-**It works on the PC, by its own tests. It compiles for the board, but hasn't been run there, and isn't released** (27th December 2026).
+**It works on the PC and on the board, where its owner has tried it and passed it** (28th December 2026). It is at https://github.com/esp32-systems/trs-80, and version 1.0 is its first release.
 
 For whoever picks this up. Read it first, then `plans.md`.
 
-- `../validation.md` has what was tried. **No DOS, game or other real program has been**, as there are none.
+- `../validation.md` has what was tried. LDOS, LS-DOS and three programs by others have been, and no more.
 - The ROMs are in `build/roms/trs-80` : `../roms.md`. They came from the owner's `~/Downloads`, `trs80m3.zip`, `trs80l2.zip` and `trs80(1).zip`.
-- Next is LDOS and LS-DOS, if the owner wants them fetched, then the board.
 
-## On the board, first
-
-1. `make -C source/trs80 upload`, `control.py roms`, then BASIC on each model.
-2. `control.py cores` : how much of core 0 it needs, and turbo.
-3. Whether it keeps to 60 frames a second in step with the display, with a screen that scrolls.
-4. A tape saved and loaded, and the sound of a loop that plays.
 
 ## To compare with MAME
 

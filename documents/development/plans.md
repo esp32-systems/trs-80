@@ -12,7 +12,7 @@ The TRS-80 Models 4, III and I, for the Olimex ESP32-P4-PC, Linux and Windows, b
 - [x] It compiles for the board.
 - [x] Tests that run by themselves.
 - [x] The documents.
-- [ ] On the board. (It wasn't allowed yet.)
+- [x] On the board
 
 ## Put off till later
 
