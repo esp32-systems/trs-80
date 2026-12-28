@@ -1,5 +1,9 @@
 # Changes
 
+## 28th December 2026 : version 1.2
+
+- **Shift-Pause goes to the launcher's menu**, on a board that has the launcher.
+
 ## 1.1
 
 28th December 2026. With the Z80 on Turbo, a restart answers the ROM's questions, and a tape starts from the menu. In 1.0 the Models III and 4 stopped at `Diskette?`.
