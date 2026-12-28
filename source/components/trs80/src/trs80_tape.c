@@ -32,6 +32,15 @@
 #include "esp_heap_caps.h"
 #endif
 
+//
+//      Where a new tape goes : on the board, in the computer's own directory.
+//
+#ifdef RUNTIME
+#define HOME            ""
+#else
+#define HOME            "/trs-80"
+#endif
+
 #define MOST            (1024 * 1024)                                               // Bytes
 #define NEVER           (INT64_MAX / 2)
 #define LEADER          (100)                                                       // Bytes that make one. (The ROM writes 255.)
@@ -203,7 +212,7 @@ void KEEPINRAM(TAPWrite)(int level,int64_t now) {
 static bool _Save(void) {
     if (where[0] == '\0') {                                                         // There wasn't one : make it.
         FSOBJECTINFO info;
-        for (int n = 1;n < 1000;n++) { snprintf(where,sizeof(where),"/tape%d.cas",n);if (FSStatus(where,&info) != 0) break; }
+        for (int n = 1;n < 1000;n++) { snprintf(where,sizeof(where),HOME "/tape%d.cas",n);if (FSStatus(where,&info) != 0) break; }
     }
     const int32_t h = STGIsAvailable() ? FSOpenMode(where,FSMODE_CREATE | FSMODE_WRITE) : -1;
     bool ok = h >= 0 && FSWrite(h,tape,size) == size;
