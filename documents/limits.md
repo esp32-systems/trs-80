@@ -15,5 +15,6 @@
 - A track of a disk is either single or double density, not some of each, and a sector can't go past its end.
 - A disk controller waits a little longer for the Z80 than it should.
 - **The Model I's clock doesn't interrupt until a DOS, or a program, has a routine for it.** BASIC's does nothing, and the interrupt would never end.
+- With the Z80 on Turbo, a key that is held repeats very quickly on the Models III and 4, as their ROMs time it by counting.
 - A JV1 file can only keep what a JV1 can : ten sectors on each track, in single density, on one side.
 - The picture is as wide as the display allows : 80 columns fill it, so letters are wider than they were.

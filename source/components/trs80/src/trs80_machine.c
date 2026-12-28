@@ -69,6 +69,7 @@ static int unit = 2,nextUnit = 2;                                               
 static int rate = 1,rest = 0;                                                       // The Z80's T-states in each, with turbo
 static bool turbo = false;
 static int turboRate = 1;
+static bool isTurboHeld = false;                                                    // At the real speed for now
 static bool isWaiting = false,isNMI = false,hasDiskIRQ = false,hasTickIRQ = false;
 static int64_t waitEnd = 0,motorEnd = 0,nextTick = 0;
 
@@ -462,6 +463,7 @@ void TRSReset(void) {
 }
 
 void TRSSetTurbo(bool on) { turbo = on;turboRate = 1; }
+void TRSHoldTurbo(bool on) { isTurboHeld = on;turboRate = 1; }
 bool TRSGetTurbo(void) { return turbo; }
 
 /**
@@ -471,7 +473,8 @@ bool TRSGetTurbo(void) { return turbo; }
  * @param[in]  most   What it can take
  */
 void TRSAdjustTurbo(int taken,int most) {
-    if (!turbo || taken <= 0) return;
+    if (KEYIsTyping()) turboRate = 1;                                               // Or keys would repeat.
+    if (!turbo || isTurboHeld || KEYIsTyping() || taken <= 0) return;
     int better = turboRate * most / taken;
     if (better > turboRate + 1) better = turboRate + 1;                             // Slowly up, but straight down.
     turboRate = (better < 1) ? 1 : (better > TURBO_MOST) ? TURBO_MOST : better;
@@ -513,7 +516,7 @@ static int64_t KEEPINRAM(_NextEvent)(int64_t until) {
 static void KEEPINRAM(_RunTo)(int64_t until) {
     while (base < until) {
         const int64_t next = _NextEvent(until);
-        rate = (turbo && !TAPGetMotor()) ? turboRate : 1;                           // (Tapes are timed by counting instructions.)
+        rate = (turbo && !isTurboHeld && !KEYIsTyping() && !TAPGetMotor()) ? turboRate : 1;                           // (Tapes are timed by counting instructions.)
         if (isWaiting) base = next;
         else {
             const int ran = Z80Execute(((int)(next - base) * rate + unit - 1) / unit) * unit + rest;

@@ -79,7 +79,9 @@ static void _Restart(bool isTape) {
     stage = STARTING;frames = 0;tapeStage = isTape ? TAPE_WAIT : TAPE_NONE;
     TRSReset();
     KEYIgnoreDown();
-    KEYHoldBreak((isTape || (hasAnswers && DSKWhere(0)[0] == '\0')) && !(trs.model == MODEL_1 && trs.basic == BASIC_LEVEL1));
+    const bool isAnswered = isTape || (hasAnswers && DSKWhere(0)[0] == '\0');
+    KEYHoldBreak(isAnswered && !(trs.model == MODEL_1 && trs.basic == BASIC_LEVEL1));
+    TRSHoldTurbo(isAnswered);                                                       // BREAK is held for a number of frames.
 }
 
 void INPRestart(void) { _Restart(false); }
@@ -170,6 +172,7 @@ void INPFrame(void) {
     } else if (_IsShown("READY") || (!isTape && DSKWhere(0)[0] != '\0' && frames > DISK_FRAMES)) {
         KEYHoldBreak(false);
         stage = READY;wait = 10;
+        TRSHoldTurbo(false);
         if (program != NULL) { if (!PRGLoadData(program,programSize)) LOG("It isn't a program");free(program);program = NULL; }
         if (tapeStage == TAPE_WAIT) _LoadTape();
     }

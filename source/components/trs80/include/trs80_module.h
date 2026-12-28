@@ -84,6 +84,7 @@ bool TRSGetGraphics(void);
 void TRSReset(void);                                                                // Turn it off, and on
 void TRSPressReset(void);                                                           // The button : memory is kept
 void TRSSetTurbo(bool on);                                                          // The Z80 has all the time there is
+void TRSHoldTurbo(bool on);                                                         // Not yet : while the ROM's questions are answered
 bool TRSGetTurbo(void);
 void TRSAdjustTurbo(int taken,int most);                                            // After a frame, microseconds
 void TRSRunFrame(bool draw);
