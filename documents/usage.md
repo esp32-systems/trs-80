@@ -83,7 +83,7 @@ A real one with disk drives waits for a disk unless BREAK is held, then asks `Ca
 
 ## The menu
 
-It chooses the model, disks, tape, speeds, the screen's colour and the volume. The model, BASIC and memory change at the next restart. What you choose is kept in `trs80.cfg`, which on the board is in `/trs80` on the SD card.
+It chooses the model, disks, tape, speeds, the screen's colour and the volume. The model, BASIC and memory change at the next restart. What you choose is kept in `trs80.cfg`, which on the board is in `/trs-80` on the SD card.
 
 - **Reset button** : the orange one. Memory is kept.
 - **Start a /CMD program** : one that needs no DOS.
