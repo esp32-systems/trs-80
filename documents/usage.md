@@ -61,7 +61,7 @@ A real one with disk drives waits for a disk unless BREAK is held, then asks `Ca
 
 ## Tapes
 
-"Restart, and load it" does it all. By hand :
+"Restart, and load it" does it all, and passes over any disk that is in drive 0. By hand :
 
 | | |
 | --- | --- |

@@ -59,8 +59,8 @@ static bool isBreakHeld = false;
 //
 // *******************************************************************************************
 
-#define DOWN_FRAMES     (3)
-#define KEY_FRAMES      (6)
+#define DOWN_FRAMES     (4)
+#define KEY_FRAMES      (8)                                                         // (LDOS loses some if they are faster.)
 #define LINE_FRAMES     (15)                                                        // After ENTER, for BASIC to do it
 
 static char typing[4096];
@@ -115,25 +115,36 @@ void KEYSetJoystick(uint8_t bits) { pad = bits; }
 void KEYHoldJoystick(uint8_t bits) { held = bits; }
 uint8_t KEYReadJoystick(void) { return ~(pad | held); }
 
+#define KEYS            (256)
+
+static bool isOld[KEYS];                                                            // Down since before a restart
+
+/**
+ * @brief      What is down now isn't for the TRS-80, until it is let go. It may be what chose "Restart" in the menu.
+ */
+void KEYIgnoreDown(void) { for (int i = 0;i < KEYS;i++) isOld[i] = KBDIsUSBKeyDown(i); }
+static bool _IsDown(int key) { return !isOld[key] && KBDIsUSBKeyDown(key); }
+
 void KEYUpdate(void) {
-    const bool isLeft = KBDIsUSBKeyDown(KEY_LEFTSHIFT),isRight = KBDIsUSBKeyDown(KEY_RIGHTSHIFT),wasShift = isLeft || isRight;
+    const bool isLeft = _IsDown(KEY_LEFTSHIFT),isRight = _IsDown(KEY_RIGHTSHIFT),wasShift = isLeft || isRight;
     bool isShift = wasShift;
     memset(rows,0,sizeof(rows));
-    for (int i = 0;i < 26;i++) if (KBDIsUSBKeyDown(KEY_A + i)) _Press(LETTER('A' + i));
-    for (int i = 0;i < 10;i++) if (KBDIsUSBKeyDown(KEY_1 + i) || KBDIsUSBKeyDown(KEY_KP1 + i)) _Press(DIGIT((i + 1) % 10));
-    for (unsigned i = 0;i < sizeof(keyMap) / sizeof(keyMap[0]);i++) if (KBDIsUSBKeyDown(keyMap[i].key)) {
+    for (int i = 0;i < KEYS;i++) if (!KBDIsUSBKeyDown(i)) isOld[i] = false;
+    for (int i = 0;i < 26;i++) if (_IsDown(KEY_A + i)) _Press(LETTER('A' + i));
+    for (int i = 0;i < 10;i++) if (_IsDown(KEY_1 + i) || _IsDown(KEY_KP1 + i)) _Press(DIGIT((i + 1) % 10));
+    for (unsigned i = 0;i < sizeof(keyMap) / sizeof(keyMap[0]);i++) if (_IsDown(keyMap[i].key)) {
         if (wasShift && keyMap[i].shifted == SAME) { _Press(keyMap[i].code);continue; }
         const int code = wasShift ? keyMap[i].shifted : keyMap[i].code;
         _Press(code);
         isShift = (code & S) != 0;
     }
     if (trs.model == MODEL_4) {
-        if (KBDIsUSBKeyDown(KEY_LEFTCTRL) || KBDIsUSBKeyDown(KEY_RIGHTCTRL)) _Press(K_CTRL);
-        if (KBDIsUSBKeyDown(KEY_CAPSLOCK)) _Press(K_CAPS);
-        for (int i = 0;i < 3;i++) if (KBDIsUSBKeyDown(KEY_F1 + i)) _Press(K(7,4 + i));
+        if (_IsDown(KEY_LEFTCTRL) || _IsDown(KEY_RIGHTCTRL)) _Press(K_CTRL);
+        if (_IsDown(KEY_CAPSLOCK)) _Press(K_CAPS);
+        for (int i = 0;i < 3;i++) if (_IsDown(KEY_F1 + i)) _Press(K(7,4 + i));
     } else {
-        if (KBDIsUSBKeyDown(KEY_LEFTCTRL) || KBDIsUSBKeyDown(KEY_RIGHTCTRL)) { _Press(K_DOWN);isShift = true; }
-        if (KBDIsUSBKeyDown(KEY_CAPSLOCK)) { _Press(DIGIT(0));isShift = true; }
+        if (_IsDown(KEY_LEFTCTRL) || _IsDown(KEY_RIGHTCTRL)) { _Press(K_DOWN);isShift = true; }
+        if (_IsDown(KEY_CAPSLOCK)) { _Press(DIGIT(0));isShift = true; }
     }
     const int typed = _Typed();
     if (typed >= 0) { _Press(typed);isShift |= (typed & S) != 0; }

@@ -166,6 +166,7 @@ enum { JOY_UP = 1,JOY_DOWN = 2,JOY_LEFT = 4,JOY_RIGHT = 8,JOY_BUTTON = 16 };    
 void KEYUpdate(void);                                                               // Once a frame
 void KEYType(const char *text);
 bool KEYIsTyping(void);
+void KEYIgnoreDown(void);                                                           // Until they are let go
 void KEYHoldBreak(bool on);
 void KEYSetJoystick(uint8_t bits);                                                  // From a gamepad : JOY_xxx
 void KEYHoldJoystick(uint8_t bits);                                                 // From control.py

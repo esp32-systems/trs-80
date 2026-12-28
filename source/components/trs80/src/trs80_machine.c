@@ -181,8 +181,14 @@ void TRSPoke(uint16_t address,uint8_t data) {
 //
 // *******************************************************************************************
 
+/**
+ * @return     BASIC's own interrupt routine (EI, RET) is there still. It never reads 37E0, so the Model I's clock would interrupt for
+ *             ever, and stop a program that needs no DOS but has interrupts on, such as Trek14.
+ */
+static bool KEEPINRAM(_IsBasicsOwn)(void) { return trs.ram[0x4012] == 0xFB && trs.ram[0x4013] == 0xC9; }
+
 static void KEEPINRAM(_CheckIRQ)(void) {
-    if (IS_MODEL_1) Z80SetIRQ(hasDiskIRQ || hasTickIRQ); else Z80SetIRQ((trs.irqLatch & trs.irqMask) != 0);
+    if (IS_MODEL_1) Z80SetIRQ(hasDiskIRQ || (hasTickIRQ && !_IsBasicsOwn())); else Z80SetIRQ((trs.irqLatch & trs.irqMask) != 0);
 }
 
 void KEEPINRAM(TRSSetIRQ)(uint8_t which,bool on) {

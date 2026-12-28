@@ -70,15 +70,20 @@ void INPTypeWhenReady(const char *text) {
     if (toType != NULL) *to = '\0';
 }
 
-void INPRestart(void) {
+/**
+ * @param[in]  isTape  Load the tape that is in. Then any disk is passed over, as it is when BREAK is held.
+ */
+static void _Restart(bool isTape) {
     free(toType);toType = NULL;
     free(program);program = NULL;
-    stage = STARTING;frames = 0;tapeStage = TAPE_NONE;
+    stage = STARTING;frames = 0;tapeStage = isTape ? TAPE_WAIT : TAPE_NONE;
     TRSReset();
-    KEYHoldBreak(hasAnswers && DSKWhere(0)[0] == '\0' && !(trs.model == MODEL_1 && trs.basic == BASIC_LEVEL1));
+    KEYIgnoreDown();
+    KEYHoldBreak((isTape || (hasAnswers && DSKWhere(0)[0] == '\0')) && !(trs.model == MODEL_1 && trs.basic == BASIC_LEVEL1));
 }
 
-void INPStartTape(void) { TAPRewind();INPRestart();tapeStage = TAPE_WAIT; }
+void INPRestart(void) { _Restart(false); }
+void INPStartTape(void) { TAPRewind();_Restart(true); }
 
 static bool _IsType(const char *name,const char *type) {                            // It ends with .xxx or /xxx
     const int length = strlen(name);
@@ -144,6 +149,7 @@ static void _Tape(void) {
 
 void INPFrame(void) {
     static int wait = 0;
+    const bool isTape = tapeStage == TAPE_WAIT,isAnswering = hasAnswers || isTape;
     frames++;
     if (stage == READY) {
         _Tape();
@@ -155,13 +161,13 @@ void INPFrame(void) {
     if (KEYIsTyping() || frames % 6 != 0) return;
     if (stage == STARTING && _IsShown("CASS")) {
         KEYHoldBreak(false);
-        if (hasAnswers) KEYType((TAPWhere()[0] != '\0' && !TAPIsFast()) ? "L" : "\n"); // (It is one key.)
+        if (isAnswering) KEYType((TAPWhere()[0] != '\0' && !TAPIsFast()) ? "L" : "\n"); // (It is one key.)
         stage = ASKED_SPEED;
     } else if (stage < ASKED_MEMORY && (_IsShown("MEMORY SIZE") || _IsShown("MEM SIZE"))) {
         KEYHoldBreak(false);
-        if (hasAnswers) KEYType("\n");
+        if (isAnswering) KEYType("\n");
         stage = ASKED_MEMORY;
-    } else if (_IsShown("READY") || (DSKWhere(0)[0] != '\0' && frames > DISK_FRAMES)) {
+    } else if (_IsShown("READY") || (!isTape && DSKWhere(0)[0] != '\0' && frames > DISK_FRAMES)) {
         KEYHoldBreak(false);
         stage = READY;wait = 10;
         if (program != NULL) { if (!PRGLoadData(program,programSize)) LOG("It isn't a program");free(program);program = NULL; }
