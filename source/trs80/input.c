@@ -27,6 +27,9 @@
 #include "usb_keycodes.h"
 #include "input.h"
 #include "menu.h"
+#ifdef CPU_DEBUGGER
+#include "z80_debugger.h"
+#endif
 
 #define CTRL            (0x11)                                                      // Either
 #define DISK_FRAMES     (720)                                                       // A DOS has started by now.
@@ -50,6 +53,9 @@ bool INPGetAnswers(void) { return hasAnswers; }
 
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {               // (This is in the keyboard's task.)
     if (!isDown || MENKey(code)) return;
+    #ifdef CPU_DEBUGGER
+    DBGKeyPressed(code);
+    #endif
     if (code == KEY_ESC && (modifiers & CTRL)) resetWanted = true;
     if (code == KEY_F12 && (modifiers & CTRL)) turboWanted = true;
 }
