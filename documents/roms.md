@@ -2,7 +2,7 @@
 
 They aren't included, as they are copyright.
 
-**Put them in `/trs-80/system` on the SD card.** On a PC that is `roms/trs-80`, in the directory that the program is in, or `build/roms/trs-80` if you built it yourself.
+**Put them in `/systems/roms/trs-80` on the SD card.** On a PC that is `roms/trs-80`, in the directory that the program is in, or `build/roms/trs-80` if you built it yourself.
 
 Only the files of the model that you use have to be there. The names are those that MAME uses, and its sets `trs80m3` and `trs80l2` have nearly all of them. There is no official place to download them. They can be read from the chips of a machine that you own, with an EPROM reader.
 
