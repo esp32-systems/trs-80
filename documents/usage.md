@@ -70,7 +70,7 @@ A real one with disk drives waits for a disk unless BREAK is held, then asks `Ca
 | `CSAVE "A"` | Save one. Level I has no name |
 
 - **Tapes are 500 or 1500 baud** on the Models 4 and III. "Restart, and load it" knows which. By hand, answer `Cass?` with L for 500, or use `POKE 16913,0`. `POKE 16913,1` is 1500. All of the Model I's are 500, and Level I's are 250.
-- What is saved goes at the end of the tape, so nothing is lost. With no tape in, it makes a new one : `tape1.cas`, and so on (on the board, in `/trs-80`).
+- What is saved goes at the end of the tape, so nothing is lost. With no tape in, it makes a new one : `tape1.cas`, and so on (on the board, in `/software/trs-80`).
 - "Rewind it" goes back to the start. `CLOAD` loads whatever is next.
 
 ## Disks
@@ -83,7 +83,7 @@ A real one with disk drives waits for a disk unless BREAK is held, then asks `Ca
 
 ## The menu
 
-It chooses the model, disks, tape, speeds, the screen's colour and the volume. The model, BASIC and memory change at the next restart. What you choose is kept in `trs80.cfg`, which on the board is in `/trs-80` on the SD card.
+It chooses the model, disks, tape, speeds, the screen's colour and the volume. The model, BASIC and memory change at the next restart. What you choose is kept in `trs80.cfg`, which on the board is in `/software/trs-80` on the SD card.
 
 - **Reset button** : the orange one. Memory is kept.
 - **Start a /CMD program** : one that needs no DOS.
@@ -93,7 +93,7 @@ It chooses the model, disks, tape, speeds, the screen's colour and the volume. T
 
 ## The printer and the serial port
 
-What is printed is added to `printer.txt` on the storage (on the board, in `/trs-80`). The serial port is the board's UEXT connector.
+What is printed is added to `printer.txt` on the storage (on the board, in `/software/trs-80`). The serial port is the board's UEXT connector.
 
 ## The debugger
 

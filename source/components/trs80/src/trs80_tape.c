@@ -38,7 +38,7 @@
 #ifdef RUNTIME
 #define HOME            ""
 #else
-#define HOME            "/trs-80"
+#define HOME            "/software/trs-80"
 #endif
 
 #define MOST            (1024 * 1024)                                               // Bytes

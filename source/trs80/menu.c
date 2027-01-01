@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/trs-80",&info) >= 0 && info.isDirectory) strcpy(directory,"/trs-80");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/trs-80",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/trs-80");
 }
 
 static void _Open(void);

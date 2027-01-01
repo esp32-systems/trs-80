@@ -28,7 +28,7 @@
 #ifdef RUNTIME
 #define PRINTER_FILE    "/printer.txt"
 #else
-#define PRINTER_FILE    "/trs-80/printer.txt"                                       // The rest of the card is for other things.
+#define PRINTER_FILE    "/software/trs-80/printer.txt"                              // The rest of the card is for other things.
 #endif
 #define SAVE_FRAMES     (60)                                                        // After the last character
 #define READY           (0x30)                                                      // Not busy, not out of paper, selected, nothing wrong
