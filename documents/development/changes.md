@@ -1,5 +1,11 @@
 # Changes
 
+## 1st January 2027 : version 1.4
+
+- **On the SD card, everything but the ROMs is in `/software/trs-80`**, which was `/trs-80`. Move yours, or it won't find them. That is the games, the disks, and the settings. The ROMs stay in `/systems/roms/trs-80`.
+- **On the PC, a file is started by its name by itself**, as the last thing on the line. `-start` is for one on the storage. `usage.md` has them.
+- The parts that the emulators have in common are in one place, https://github.com/esp32-systems/components, as `source/shared`. Nothing is different to use. A `git clone` needs `--recurse-submodules`, or the first `make` fetches it.
+
 ## 29th December 2026 : version 1.3
 
 - **On the SD card, the ROMs go in `/systems/roms/trs-80`**, which were in `/roms`. **Everything else is in `/trs-80`**, which was `/trs80`. Move yours, or it won't find them.
