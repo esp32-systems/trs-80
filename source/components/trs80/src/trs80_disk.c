@@ -453,7 +453,7 @@ void DSKSave(void) { for (int i = 0;i < TRS_DRIVES;i++) _Save(i); }
 void DSKReset(void) {
     static bool was1771 = false;
     DSKSave();
-    trs.fdc.isDriveKept = true;
+    trs.fdc.isDriveKept = trs.fdc.isFM = true;
     FDCReset(&trs.fdc);
     if (was1771 == trs.fdc.is1771) return;
     was1771 = trs.fdc.is1771;
